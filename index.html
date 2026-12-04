@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priyanka | PhD Scholar — Dept. of Bioengineering &amp; Biotechnology, BIT Mesra</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Lora (Academic Serif) & Plus Jakarta Sans + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+            serif: ['"Lora"', 'serif'],
+          },
+          colors: {
+            royal: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              300: '#c4b5fd',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              800: '#5b21b6',
+              900: '#4c1d95',
+              950: '#0b0716',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .pub-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .pub-card:hover {
+      transform: translateY(-2px);
+    }
+    #enzyme-3d-canvas {
+      cursor: grab;
+      touch-action: none;
+    }
+    #enzyme-3d-canvas:active {
+      cursor: grabbing;
+    }
+    /* Academic CV Print Layout */
+    @media print {
+      header, #toast, .no-print, #filter-controls, #ai-chat-widget, #paper-modal {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 10.5pt;
+      }
+      section, article {
+        box-shadow: none !important;
+        border-color: #d1d5db !important;
+        break-inside: avoid;
+      }
+      main {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#f5f3ff]/70 text-slate-800 dark:bg-[#0b0716] dark:text-slate-100 font-sans antialiased selection:bg-[#6d28d9] selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none no-print">
+    <div class="bg-[#4c1d95] dark:bg-[#6d28d9] text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-sm font-medium border border-purple-300/25">
+      <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <span id="toast-message">Action completed!</span>
+    </div>
+  </div>
+
+  <!-- 1. Sticky University-Grade Top Navigation -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-[#130d24]/90 backdrop-blur-md border-b border-purple-200/80 dark:border-purple-900/50 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      
+      <!-- Brand Identity -->
+      <a href="#" class="flex items-center gap-3 group shrink-0">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#4c1d95] via-[#6d28d9] to-[#7c3aed] text-white font-serif font-bold text-lg flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+          P
+        </span>
+        <div>
+          <span class="font-serif font-bold text-slate-900 dark:text-white text-base sm:text-lg tracking-tight block leading-none">
+            Priyanka
+          </span>
+          <span class="text-[11px] font-semibold text-[#6d28d9] dark:text-purple-400 tracking-wide">
+            BIT Mesra &bull; Research Portal
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Section Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600 dark:text-slate-300">
+        <a href="#about" class="hover:text-[#6d28d9] dark:hover:text-purple-400 transition">Overview</a>
+        <a href="#research" class="hover:text-[#6d28d9] dark:hover:text-purple-400 transition">Research Focus</a>
+        <a href="#analytics" class="hover:text-[#6d28d9] dark:hover:text-purple-400 transition">Analytics</a>
+        <a href="#patent" class="hover:text-[#6d28d9] dark:hover:text-purple-400 transition">Patent</a>
+        <a href="#publications" class="hover:text-[#6d28d9] dark:hover:text-purple-400 transition">Publications</a>
+        <a href="#contact" class="hover:text-[#6d28d9] dark:hover:text-purple-400 transition">Contact</a>
+      </nav>
+
+      <!-- Header Utility Controls -->
+      <div class="flex items-center gap-2">
+        <button 
+          onclick="exportAllBibTeX()" 
+          class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#f5f3ff] hover:bg-[#ede9fe] dark:bg-purple-950/70 dark:hover:bg-purple-900/70 text-[#4c1d95] dark:text-purple-300 border border-purple-200 dark:border-purple-800/70 transition"
+          title="Download Complete Bibliography as BibTeX (.bib)"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+          </svg>
+          Export BibTeX
+        </button>
+
+        <button 
+          onclick="window.print()" 
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#6d28d9] hover:bg-[#4c1d95] text-white shadow-xs transition"
+          title="Print or Save Academic CV as PDF"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+          </svg>
+          Print / Save CV
+        </button>
+
+        <!-- Dark / Light Mode Toggle -->
+        <button id="theme-toggle" aria-label="Toggle Color Theme" class="p-2.5 rounded-xl bg-[#f5f3ff] hover:bg-[#ede9fe] dark:bg-purple-950/70 dark:hover:bg-purple-900/70 text-[#4c1d95] dark:text-purple-300 border border-purple-200 dark:border-purple-800/70 transition">
+          <svg class="w-4 h-4 hidden dark:block text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="lg:hidden p-2.5 rounded-xl bg-[#f5f3ff] dark:bg-purple-950/70 text-[#4c1d95] dark:text-purple-300 border border-purple-200 dark:border-purple-800/70">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-purple-100 dark:border-purple-900/50 bg-white dark:bg-[#130d24] px-4 py-3 space-y-1.5 text-sm font-semibold">
+      <a href="#about" class="block py-2 px-3 rounded-lg hover:bg-[#f5f3ff] dark:hover:bg-purple-950/60">Overview</a>
+      <a href="#research" class="block py-2 px-3 rounded-lg hover:bg-[#f5f3ff] dark:hover:bg-purple-950/60">Research Focus</a>
+      <a href="#analytics" class="block py-2 px-3 rounded-lg hover:bg-[#f5f3ff] dark:hover:bg-purple-950/60">Research Analytics</a>
+      <a href="#patent" class="block py-2 px-3 rounded-lg hover:bg-[#f5f3ff] dark:hover:bg-purple-950/60">Indian Patent</a>
+      <a href="#publications" class="block py-2 px-3 rounded-lg hover:bg-[#f5f3ff] dark:hover:bg-purple-950/60">Publications</a>
+      <a href="#contact" class="block py-2 px-3 rounded-lg hover:bg-[#f5f3ff] dark:hover:bg-purple-950/60">Contact</a>
+      <div class="pt-2 flex gap-2">
+        <button onclick="exportAllBibTeX()" class="flex-1 py-2 px-3 rounded-lg bg-[#f5f3ff] dark:bg-purple-950 text-[#4c1d95] dark:text-purple-300 text-xs font-bold">
+          Export BibTeX
+        </button>
+        <button onclick="window.print()" class="flex-1 py-2 px-3 rounded-lg bg-[#6d28d9] text-white text-xs font-bold">
+          Print / Save CV
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12">
+
+    <!-- 2. Hero Section: Academic Credentials + Interactive 3D Enzyme & EnzyCLIP Panel -->
+    <section id="about" class="bg-white dark:bg-[#130d24] rounded-3xl p-6 sm:p-10 border border-purple-200/80 dark:border-purple-900/50 shadow-sm relative overflow-hidden">
+      <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#4c1d95] via-[#7c3aed] to-amber-400"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- Left Column: Profile Avatar, Credentials, Tags & Action Links (7 cols) -->
+        <div class="lg:col-span-7 space-y-5">
+          
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
+            <!-- Profile Avatar Container (Automatically renders photoUrl if set in PROFILE_CONFIG) -->
+            <div class="relative shrink-0">
+              <div id="avatar-container" class="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 bg-gradient-to-tr from-[#4c1d95] via-[#7c3aed] to-amber-400 shadow-md overflow-hidden">
+                <div class="w-full h-full rounded-full bg-[#f5f3ff] dark:bg-[#0b0716] flex flex-col items-center justify-center border-2 border-white dark:border-[#130d24]">
+                  <span class="font-serif text-4xl font-bold text-[#4c1d95] dark:text-purple-300">P</span>
+                  <span class="text-[10px] font-semibold uppercase tracking-wider text-purple-500 dark:text-purple-400 mt-0.5">PhD Scholar</span>
+                </div>
+              </div>
+              <span class="absolute bottom-1 right-1 w-7 h-7 rounded-full bg-[#4c1d95] text-amber-300 border-2 border-white dark:border-[#130d24] flex items-center justify-center shadow-xs" title="Computational Enzymology & AI Researcher">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                </svg>
+              </span>
+            </div>
+
+            <div class="space-y-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-[#f5f3ff] dark:bg-purple-950/80 text-[#4c1d95] dark:text-purple-300 border border-purple-200 dark:border-purple-800/70">
+                <span class="w-2 h-2 rounded-full bg-[#7c3aed]"></span>
+                PhD Scholar &bull; Bioengineering &amp; Biotechnology
+              </div>
+
+              <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white tracking-tight">
+                Priyanka
+              </h1>
+
+              <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">
+                Department of Bioengineering &amp; Biotechnology, <span class="text-[#6d28d9] dark:text-purple-400">BIT Mesra, Ranchi</span>
+              </p>
+
+              <p class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                </svg>
+                Verified Institutional Email (@bitmesra.ac.in)
+              </p>
+            </div>
+          </div>
+
+          <!-- Research Summary Statement -->
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed text-center sm:text-left">
+            Doctoral researcher specializing in <strong>Deep Learning for Computational Enzymology</strong>—developing contrastive dual-encoder and multi-attention frameworks (<em>EnzyCLIP</em>, <em>EnzyCLIPKi</em>, and segmentation-guided <em>Bi-GRU</em>) for predicting enzyme turnover constants (<em>k</em><sub>cat</sub>) and inhibitor binding affinity—alongside <strong>NGS/RNA-Seq transcriptomics</strong> and <strong>plant metabolic engineering</strong>.
+          </p>
+
+          <!-- Core Research Interest Pills -->
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#f5f3ff] dark:bg-purple-950/80 text-[#4c1d95] dark:text-purple-300 border border-purple-200 dark:border-purple-800/70">Machine/Deep Learning</span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#f5f3ff] dark:bg-purple-950/80 text-[#4c1d95] dark:text-purple-300 border border-purple-200 dark:border-purple-800/70">RNA-Seq</span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#f5f3ff] dark:bg-purple-950/80 text-[#4c1d95] dark:text-purple-300 border border-purple-200 dark:border-purple-800/70">NGS</span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#f5f3ff] dark:bg-purple-950/80 text-[#4c1d95] dark:text-purple-300 border border-purple-200 dark:border-purple-800/70">Enzyme Engineering</span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#f5f3ff] dark:bg-purple-950/80 text-[#4c1d95] dark:text-purple-300 border border-purple-200 dark:border-purple-800/70">Metabolic Engineering</span>
+          </div>
+
+          <!-- Academic Profile Action Links (Populated dynamically from PROFILE_CONFIG) -->
+          <div class="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-2.5 no-print">
+            <a id="link-scholar" href="https://scholar.google.com/scholar?q=Priyanka+%22BIT+Mesra%22+Enzyme+OR+EnzyCLIP" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#4c1d95] to-[#6d28d9] hover:from-[#3b0764] hover:to-[#4c1d95] text-white text-xs sm:text-sm font-bold shadow-sm transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/>
+              </svg>
+              Google Scholar
+            </a>
+
+            <a id="link-orcid" href="https://orcid.org" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#f5f3ff] hover:bg-[#ede9fe] dark:bg-purple-950/80 dark:hover:bg-purple-900/80 text-[#4c1d95] dark:text-purple-200 text-xs sm:text-sm font-bold border border-purple-200 dark:border-purple-800/70 transition">
+              <span class="font-extrabold text-emerald-600 dark:text-emerald-400">iD</span>
+              ORCID
+            </a>
+
+            <a id="link-linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#f5f3ff] hover:bg-[#ede9fe] dark:bg-purple-950/80 dark:hover:bg-purple-900/80 text-[#4c1d95] dark:text-purple-200 text-xs sm:text-sm font-bold border border-purple-200 dark:border-purple-800/70 transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              LinkedIn
+            </a>
+
+            <a id="link-github" href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#f5f3ff] hover:bg-[#ede9fe] dark:bg-purple-950/80 dark:hover:bg-purple-900/80 text-[#4c1d95] dark:text-purple-200 text-xs sm:text-sm font-bold border border-purple-200 dark:border-purple-800/70 transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive 3D Enzyme Active-Site Docking & EnzyCLIP Dual-Encoder Panel (5 cols) -->
+        <div class="lg:col-span-5">
+          <div class="bg-[#130d24] text-white rounded-2xl p-4 sm:p-5 border border-purple-500/30 shadow-xl relative overflow-hidden">
+            
+            <!-- Interactive Visualization Mode Switcher -->
+            <div class="flex items-center justify-between gap-1.5 bg-[#0b0716] p-1 rounded-xl border border-purple-800/50 mb-3 no-print">
+              <button id="tab-enzyme-btn" onclick="switchHeroVisual('enzyme')" class="flex-1 py-1.5 px-2.5 rounded-lg text-[11px] sm:text-xs font-bold bg-gradient-to-r from-[#4c1d95] to-[#7c3aed] text-white shadow-xs transition">
+                3D Enzyme Active-Site
+              </button>
+              <button id="tab-enzyclip-btn" onclick="switchHeroVisual('enzyclip')" class="flex-1 py-1.5 px-2.5 rounded-lg text-[11px] sm:text-xs font-bold text-purple-300 hover:text-white transition">
+                EnzyCLIP Dual-Encoder
+              </button>
+            </div>
+
+            <!-- TAB 1: Interactive 3D Canvas Enzyme Ribbon & Active-Site Docking -->
+            <div id="visual-enzyme-panel" class="relative">
+              <div class="relative h-64 w-full rounded-xl bg-gradient-to-b from-[#0b0716] via-[#130d24] to-[#1e1238] border border-purple-700/40 overflow-hidden">
+                <canvas id="enzyme-3d-canvas" class="w-full h-full block"></canvas>
+
+                <!-- Top-left Kinetic Readout Overlay -->
+                <div class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-[#4c1d95]/80 backdrop-blur-xs border border-purple-400/30 text-[10px] font-bold tracking-wide text-purple-100 pointer-events-none">
+                  Catalytic Triad: His-57 &bull; Ser-195 &bull; Asp-102
+                </div>
+
+                <!-- Bottom Kinetic Telemetry Readout -->
+                <div class="absolute bottom-2.5 inset-x-2.5 flex items-center justify-between px-3 py-1.5 rounded-lg bg-[#0b0716]/85 backdrop-blur-xs border border-amber-400/30 text-[10px] font-mono pointer-events-none">
+                  <span class="text-purple-200">Drag to Rotate 3D</span>
+                  <span class="text-amber-300 font-bold">kcat: 142.8 s⁻¹ | Km: 0.42 mM</span>
+                </div>
+              </div>
+              <div class="mt-2.5 flex items-center justify-between text-[11px] text-purple-200/90">
+                <span>Interactive 3D Protein Ribbon &amp; Ligand Docking</span>
+                <span class="text-amber-300 font-semibold">Live Simulation</span>
+              </div>
+            </div>
+
+            <!-- TAB 2: EnzyCLIP Cross-Attention Dual-Encoder Architecture Diagram -->
+            <div id="visual-enzyclip-panel" class="hidden relative">
+              <div class="relative h-64 w-full rounded-xl bg-gradient-to-b from-[#0b0716] via-[#130d24] to-[#1e1238] border border-purple-700/40 overflow-hidden flex items-center justify-center p-2">
+                <svg viewBox="0 0 380 235" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Protein Sequence Encoder Node -->
+                  <rect x="12" y="20" width="114" height="66" rx="10" fill="#2e1065" stroke="#8b5cf6" stroke-width="1.5" />
+                  <text x="22" y="41" fill="#ede9fe" font-size="10" font-weight="bold">Protein Encoder</text>
+                  <text x="22" y="56" fill="#c4b5fd" font-size="8.5" font-family="monospace">MKTLLLTLVVV...</text>
+                  <text x="22" y="72" fill="#a78bfa" font-size="8">ESM + Multi-Attn Bi-GRU</text>
+
+                  <!-- Substrate / Inhibitor Graph Encoder Node -->
+                  <rect x="12" y="146" width="114" height="66" rx="10" fill="#2e1065" stroke="#f59e0b" stroke-width="1.5" />
+                  <text x="22" y="167" fill="#fef3c7" font-size="10" font-weight="bold">Ligand Encoder</text>
+                  <text x="22" y="182" fill="#fde68a" font-size="8.5" font-family="monospace">CC(=O)NC1=CC...</text>
+                  <text x="22" y="198" fill="#fbbf24" font-size="8">Molecular Graph / SMILES</text>
+
+                  <!-- Attention Flow Paths -->
+                  <path d="M126 53 L166 96" stroke="#a78bfa" stroke-width="2" />
+                  <path d="M126 179 L166 136" stroke="#fbbf24" stroke-width="2" />
+
+                  <!-- Central Contrastive Latent Space & Cross-Attention Block -->
+                  <rect x="166" y="70" width="104" height="94" rx="12" fill="#4c1d95" stroke="#ddd6fe" stroke-width="1.6" />
+                  <text x="180" y="94" fill="#ffffff" font-size="11" font-weight="bold">EnzyCLIP</text>
+                  <text x="176" y="110" fill="#ede9fe" font-size="8.5">Cross-Attention</text>
+                  <text x="176" y="124" fill="#ede9fe" font-size="8.5">Contrastive Space</text>
+                  <rect x="175" y="134" width="86" height="18" rx="4" fill="#0b0716" />
+                  <text x="182" y="146" fill="#fcd34d" font-size="8" font-family="monospace">Feature Fusion</text>
+
+                  <!-- Output Prediction Branches -->
+                  <path d="M270 100 L296 70" stroke="#34d399" stroke-width="2" />
+                  <path d="M270 134 L296 164" stroke="#f472b6" stroke-width="2" />
+
+                  <!-- Turnover Constant kcat Output -->
+                  <rect x="296" y="38" width="74" height="56" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="1.5" />
+                  <text x="314" y="61" fill="#d1fae5" font-size="11.5" font-weight="bold">kcat</text>
+                  <text x="303" y="78" fill="#6ee7b7" font-size="8.5">Turnover (s⁻¹)</text>
+
+                  <!-- Inhibitor Affinity Ki Output -->
+                  <rect x="296" y="140" width="74" height="56" rx="10" fill="#4c1d95" stroke="#f472b6" stroke-width="1.5" />
+                  <text x="318" y="163" fill="#fce7f3" font-size="11.5" font-weight="bold">Ki</text>
+                  <text x="304" y="180" fill="#f9a8d4" font-size="8.5">Affinity (EnzyCLIPKi)</text>
+                </svg>
+              </div>
+              <div class="mt-2.5 flex items-center justify-between text-[11px] text-purple-200/90">
+                <span>Contrastive Dual-Encoder Kinetic Architecture</span>
+                <span class="text-emerald-300 font-semibold">Deep Learning</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. Key Academic Metrics Strip -->
+    <section aria-label="Academic Metrics" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white dark:bg-[#130d24] rounded-2xl p-5 border border-purple-200/80 dark:border-purple-900/50 shadow-sm flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-[#f5f3ff] dark:bg-purple-950/80 text-[#4c1d95] dark:text-purple-300 flex items-center justify-center font-serif font-bold text-xl shrink-0">
+          11
+        </div>
+        <div>
+          <div class="text-sm font-bold text-slate-900 dark:text-white">Scholarly Works</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Journals, Conf. &amp; Patent</div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-[#130d24] rounded-2xl p-5 border border-purple-200/80 dark:border-purple-900/50 shadow-sm flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-[#f5f3ff] dark:bg-purple-950/80 text-[#4c1d95] dark:text-purple-300 flex items-center justify-center font-serif font-bold text-xl shrink-0">
+          1
+        </div>
+        <div>
+          <div class="text-sm font-bold text-slate-900 dark:text-white">Indian Patent</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">App. 202631044844</div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-[#130d24] rounded-2xl p-5 border border-purple-200/80 dark:border-purple-900/50 shadow-sm flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-[#f5f3ff] dark:bg-purple-950/80 text-[#4c1d95] dark:text-purple-300 flex items-center justify-center font-serif font-bold text-xl shrink-0">
+          11+
+        </div>
+        <div>
+          <div class="text-sm font-bold text-slate-900 dark:text-white">Total Citations</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Google Scholar Indexed</div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-[#130d24] rounded-2xl p-5 border border-purple-200/80 dark:border-purple-900/50 shadow-sm flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-[#f5f3ff] dark:bg-purple-950/80 text-[#4c1d95] dark:text-purple-300 flex items-center justify-center font-serif font-bold text-xl shrink-0">
+          5
+        </div>
+        <div>
+          <div class="text-sm font-bold text-slate-900 dark:text-white">Core Domains</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">AI, NGS &amp; Biotech</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Research Focus Cards with Scientific SVG Diagrams -->
+    <section id="research">
+      <div class="mb-6">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Core Research Focus</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Interdisciplinary integration of deep learning architectures, computational enzymology, and functional genomics</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Card 1: Enzyme Kinetics & Inhibitor Binding -->
+        <div class="bg-white dark:bg-[#130d24] rounded-2xl overflow-hidden border border-purple-200/80 dark:border-purple-900/50 border-t-4 border-t-[#4c1d95] dark:border-t-[#7c3aed] shadow-sm flex flex-col">
+          <div class="bg-[#130d24] p-4 border-b border-purple-900/50">
+            <svg viewBox="0 0 300 130" class="w-full h-36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="24" y1="110" x2="280" y2="110" stroke="#6d28d9" stroke-width="1.2" />
+              <line x1="24" y1="16" x2="24" y2="110" stroke="#6d28d9" stroke-width="1.2" />
+              <path d="M35 85 Q 135 5, 265 98" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 4" />
+              <path d="M35 85 Q 105 42, 145 64 Q 185 44, 265 98" stroke="#a78bfa" stroke-width="2.5" />
+              <line x1="135" y1="32" x2="135" y2="60" stroke="#fbbf24" stroke-width="1.8" />
+              <polygon points="131,56 139,56 135,63" fill="#fbbf24" />
+              <text x="143" y="42" fill="#fde68a" font-size="9" font-weight="bold">ΔEa (kcat)</text>
+              <text x="38" y="76" fill="#ddd6fe" font-size="8.5">E + S</text>
+              <text x="134" y="76" fill="#c4b5fd" font-size="8.5">ES‡</text>
+              <text x="235" y="88" fill="#6ee7b7" font-size="8.5">E + P</text>
+              <rect x="195" y="14" width="84" height="20" rx="5" fill="#4c1d95" fill-opacity="0.8" />
+              <text x="203" y="27" fill="#f5f3ff" font-size="8.5" font-family="monospace">Ki Affinity</text>
+            </svg>
+          </div>
+          <div class="p-6 flex-1">
+            <h3 class="font-serif text-lg font-bold text-slate-900 dark:text-white">Enzyme Kinetics &amp; Inhibitor Binding</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Computational modeling of catalytic turnover constants (<strong><em>k</em><sub>cat</sub></strong>) and enzyme-inhibitor binding affinity (<strong><em>K</em><sub>i</sub></strong>) using composite physicochemical and structural feature fusion.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2: Deep Learning for Protein Sequences -->
+        <div class="bg-white dark:bg-[#130d24] rounded-2xl overflow-hidden border border-purple-200/80 dark:border-purple-900/50 border-t-4 border-t-[#6d28d9] dark:border-t-[#8b5cf6] shadow-sm flex flex-col">
+          <div class="bg-[#130d24] p-4 border-b border-purple-900/50">
+            <svg viewBox="0 0 300 130" class="w-full h-36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="42" cy="28" r="7" fill="#7c3aed" stroke="#ddd6fe" stroke-width="1.2" />
+              <circle cx="42" cy="65" r="7" fill="#7c3aed" stroke="#ddd6fe" stroke-width="1.2" />
+              <circle cx="42" cy="102" r="7" fill="#7c3aed" stroke="#ddd6fe" stroke-width="1.2" />
+              <circle cx="145" cy="22" r="8" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.2" />
+              <circle cx="145" cy="52" r="8" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.2" />
+              <circle cx="145" cy="82" r="8" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="1.2" />
+              <circle cx="145" cy="110" r="8" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.2" />
+              <rect x="222" y="42" width="62" height="46" rx="8" fill="#4c1d95" stroke="#a78bfa" stroke-width="1.4" />
+              <text x="231" y="62" fill="#ffffff" font-size="9" font-weight="bold">Bi-GRU</text>
+              <text x="231" y="76" fill="#fde68a" font-size="8">Attention</text>
+              <line x1="49" y1="28" x2="137" y2="22" stroke="#a78bfa" stroke-width="1.2" opacity="0.7" />
+              <line x1="49" y1="28" x2="137" y2="52" stroke="#a78bfa" stroke-width="1" opacity="0.5" />
+              <line x1="49" y1="65" x2="137" y2="52" stroke="#fbbf24" stroke-width="1.4" />
+              <line x1="49" y1="65" x2="137" y2="82" stroke="#a78bfa" stroke-width="1.2" opacity="0.7" />
+              <line x1="49" y1="102" x2="137" y2="82" stroke="#a78bfa" stroke-width="1" opacity="0.5" />
+              <line x1="49" y1="102" x2="137" y2="110" stroke="#fbbf24" stroke-width="1.4" />
+              <line x1="153" y1="22" x2="222" y2="55" stroke="#fbbf24" stroke-width="1.3" />
+              <line x1="153" y1="52" x2="222" y2="62" stroke="#a78bfa" stroke-width="1.2" />
+              <line x1="153" y1="82" x2="222" y2="68" stroke="#a78bfa" stroke-width="1.2" />
+              <line x1="153" y1="110" x2="222" y2="76" stroke="#fbbf24" stroke-width="1.3" />
+            </svg>
+          </div>
+          <div class="p-6 flex-1">
+            <h3 class="font-serif text-lg font-bold text-slate-900 dark:text-white">Deep Learning for Protein Sequences</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Designing <strong>EnzyCLIP</strong>, <strong>EnzyCLIPKi</strong>, and segmentation-based <strong>Multi-Attention Bi-GRU</strong> networks for residue-level catalytic pocket interpretability.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3: NGS, RNA-Seq & Plant Metabolic Engineering -->
+        <div class="bg-white dark:bg-[#130d24] rounded-2xl overflow-hidden border border-purple-200/80 dark:border-purple-900/50 border-t-4 border-t-[#7c3aed] dark:border-t-[#a78bfa] shadow-sm flex flex-col">
+          <div class="bg-[#130d24] p-4 border-b border-purple-900/50">
+            <svg viewBox="0 0 300 130" class="w-full h-36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <text x="20" y="20" fill="#ddd6fe" font-size="8.5" font-weight="bold">RNA-Seq Expression Matrix</text>
+              <rect x="20" y="28" width="24" height="16" rx="2" fill="#7c3aed" />
+              <rect x="47" y="28" width="24" height="16" rx="2" fill="#f59e0b" />
+              <rect x="74" y="28" width="24" height="16" rx="2" fill="#4c1d95" />
+              <rect x="101" y="28" width="24" height="16" rx="2" fill="#fbbf24" />
+              <rect x="20" y="47" width="24" height="16" rx="2" fill="#fbbf24" />
+              <rect x="47" y="47" width="24" height="16" rx="2" fill="#5b21b6" />
+              <rect x="74" y="47" width="24" height="16" rx="2" fill="#a78bfa" />
+              <rect x="101" y="47" width="24" height="16" rx="2" fill="#4c1d95" />
+              <rect x="20" y="66" width="24" height="16" rx="2" fill="#4c1d95" />
+              <rect x="47" y="66" width="24" height="16" rx="2" fill="#a78bfa" />
+              <rect x="74" y="66" width="24" height="16" rx="2" fill="#f59e0b" />
+              <rect x="101" y="66" width="24" height="16" rx="2" fill="#7c3aed" />
+              <rect x="20" y="85" width="24" height="16" rx="2" fill="#8b5cf6" />
+              <rect x="47" y="85" width="24" height="16" rx="2" fill="#4c1d95" />
+              <rect x="74" y="85" width="24" height="16" rx="2" fill="#fbbf24" />
+              <rect x="101" y="85" width="24" height="16" rx="2" fill="#5b21b6" />
+              <circle cx="215" cy="66" r="42" fill="#2e1065" stroke="#8b5cf6" stroke-width="1.2" />
+              <path d="M215 95 L215 44" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M215 74 C196 72, 192 56, 215 62" fill="#10b981" />
+              <path d="M215 62 C234 60, 238 44, 215 50" fill="#34d399" />
+              <text x="176" y="120" fill="#6ee7b7" font-size="8.5" font-weight="semibold">Brassica &amp; Endophytes</text>
+            </svg>
+          </div>
+          <div class="p-6 flex-1">
+            <h3 class="font-serif text-lg font-bold text-slate-900 dark:text-white">NGS, RNA-Seq &amp; Metabolic Engineering</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Transcriptomic profiling, fungal endophyte-mediated <strong>terpenoid indole alkaloid</strong> biosynthesis, and salinity stress root screening in <strong>Indian Mustard (<em>Brassica juncea</em>)</strong>.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. Interactive Research Analytics & Publication Timeline -->
+    <section id="analytics" class="bg-white dark:bg-[#130d24] rounded-3xl p-6 sm:p-8 border border-purple-200/80 dark:border-purple-900/50 shadow-sm">
+      <div class="mb-6">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Research Output &amp; Domain Analytics</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Annual publication trajectory (2022–2026) and thematic distribution across computational &amp; experimental biotechnology</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- Left: Annual Publication Timeline Bar Chart (6 cols) -->
+        <div class="lg:col-span-6 bg-[#f5f3ff]/60 dark:bg-[#0b0716]/80 rounded-2xl p-5 border border-purple-200/70 dark:border-purple-900/50">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200">Annual Publications &amp; Patent Timeline</h3>
+            <span class="text-xs font-semibold text-[#6d28d9] dark:text-purple-400">2022 – 2026</span>
+          </div>
+
+          <div class="grid grid-cols-5 gap-3 items-end h-44 pt-6 px-2">
+            <!-- 2022: 2 works -->
+            <div class="flex flex-col items-center gap-2 h-full justify-end group">
+              <span class="text-xs font-bold text-[#4c1d95] dark:text-purple-300">2</span>
+              <div class="w-full max-w-[44px] bg-gradient-to-t from-[#4c1d95] to-[#7c3aed] rounded-t-xl transition-all duration-500 group-hover:brightness-110" style="height: 50%;"></div>
+              <span class="text-xs font-semibold text-slate-600 dark:text-slate-400">2022</span>
+            </div>
+
+            <!-- 2023: 2 works -->
+            <div class="flex flex-col items-center gap-2 h-full justify-end group">
+              <span class="text-xs font-bold text-[#4c1d95] dark:text-purple-300">2</span>
+              <div class="w-full max-w-[44px] bg-gradient-to-t from-[#4c1d95] to-[#7c3aed] rounded-t-xl transition-all duration-500 group-hover:brightness-110" style="height: 50%;"></div>
+              <span class="text-xs font-semibold text-slate-600 dark:text-slate-400">2023</span>
+            </div>
+
+            <!-- 2024: 3 works -->
+            <div class="flex flex-col items-center gap-2 h-full justify-end group">
+              <span class="text-xs font-bold text-[#4c1d95] dark:text-purple-300">3</span>
+              <div class="w-full max-w-[44px] bg-gradient-to-t from-[#4c1d95] to-[#7c3aed] rounded-t-xl transition-all duration-500 group-hover:brightness-110" style="height: 75%;"></div>
+              <span class="text-xs font-semibold text-slate-600 dark:text-slate-400">2024</span>
+            </div>
+
+            <!-- 2025: 1 work -->
+            <div class="flex flex-col items-center gap-2 h-full justify-end group">
+              <span class="text-xs font-bold text-[#4c1d95] dark:text-purple-300">1</span>
+              <div class="w-full max-w-[44px] bg-gradient-to-t from-[#4c1d95] to-[#7c3aed] rounded-t-xl transition-all duration-500 group-hover:brightness-110" style="height: 28%;"></div>
+              <span class="text-xs font-semibold text-slate-600 dark:text-slate-400">2025</span>
+            </div>
+
+            <!-- 2026: 3 works (incl. Patent) -->
+            <div class="flex flex-col items-center gap-2 h-full justify-end group">
+              <span class="text-xs font-bold text-amber-600 dark:text-amber-300">3</span>
+              <div class="w-full max-w-[44px] bg-gradient-to-t from-[#4c1d95] via-[#7c3aed] to-amber-400 rounded-t-xl transition-all duration-500 group-hover:brightness-110" style="height: 75%;"></div>
+              <span class="text-xs font-bold text-slate-800 dark:text-white">2026</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Research Domain Distribution Bars (6 cols) -->
+        <div class="lg:col-span-6 space-y-4">
+          <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200">Research Theme Distribution</h3>
+
+          <div class="space-y-3.5">
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-slate-700 dark:text-slate-300">AI &amp; Deep Learning for Enzyme Kinetics (kcat / Ki)</span>
+                <span class="text-[#6d28d9] dark:text-purple-300 font-bold">6 Works (55%)</span>
+              </div>
+              <div class="w-full h-2.5 bg-[#f5f3ff] dark:bg-purple-950 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-[#4c1d95] to-[#7c3aed] rounded-full" style="width: 55%;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-slate-700 dark:text-slate-300">Plant Genomics, Salinity Stress &amp; Brassica juncea</span>
+                <span class="text-[#6d28d9] dark:text-purple-300 font-bold">3 Works (27%)</span>
+              </div>
+              <div class="w-full h-2.5 bg-[#f5f3ff] dark:bg-purple-950 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-[#6d28d9] to-[#a78bfa] rounded-full" style="width: 27%;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-slate-700 dark:text-slate-300">Metabolic Engineering &amp; Fungal Endophytes</span>
+                <span class="text-[#6d28d9] dark:text-purple-300 font-bold">2 Works (18%)</span>
+              </div>
+              <div class="w-full h-2.5 bg-[#f5f3ff] dark:bg-purple-950 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-amber-500 to-amber-300 rounded-full" style="width: 18%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <span class="px-2.5 py-1 rounded-lg bg-[#f5f3ff] dark:bg-purple-950/60 border border-purple-200/70 dark:border-purple-800/50">5 Journal Articles</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#f5f3ff] dark:bg-purple-950/60 border border-purple-200/70 dark:border-purple-800/50">5 Conferences &amp; Preprints</span>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/50">1 Indian Patent</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. Featured Indian Patent Spotlight Card -->
+    <section id="patent" aria-label="Featured Indian Patent">
+      <div class="relative overflow-hidden bg-gradient-to-br from-[#f5f3ff] via-white to-[#ede9fe]/80 dark:from-[#130d24] dark:via-[#130d24] dark:to-purple-950/50 rounded-3xl p-6 sm:p-8 border-2 border-[#6d28d9]/40 dark:border-purple-600/50 shadow-sm">
+        
+        <!-- Subtle Hexagonal Molecular Watermark -->
+        <svg class="absolute -right-8 -bottom-10 w-64 h-64 text-[#6d28d9]/10 dark:text-purple-400/10 pointer-events-none" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="100,20 145,46 145,98 100,124 55,98 55,46" stroke="currentColor" stroke-width="4" />
+          <polygon points="145,98 190,124 190,176 145,202 100,176 100,124" stroke="currentColor" stroke-width="4" />
+          <polygon points="55,98 100,124 100,176 55,202 10,176 10,124" stroke="currentColor" stroke-width="4" />
+          <circle cx="100" cy="72" r="18" stroke="currentColor" stroke-width="3" />
+        </svg>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2.5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#4c1d95] text-white">
+              <svg class="w-3.5 h-3.5 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+              </svg>
+              Featured Intellectual Property &bull; Indian Patent
+            </div>
+
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">
+              A SYSTEM AND A METHOD FOR COMPOSITE FEATURE FUSION BASED PREDICTION OF ENZYME kcat
+            </h3>
+
+            <p class="text-sm text-slate-700 dark:text-slate-300">
+              <span class="font-semibold text-slate-900 dark:text-white">Inventors:</span> Priyanka, MS Fahad, R Chandra
+            </p>
+
+            <p class="text-xs sm:text-sm font-bold text-[#6d28d9] dark:text-purple-300">
+              IN Patent App. 202631044844 (2026)
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0 no-print">
+            <button 
+              onclick="openPaperModal(5)"
+              class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white dark:bg-purple-950/90 hover:bg-[#f5f3ff] text-[#4c1d95] dark:text-purple-200 border border-purple-200 dark:border-purple-700 text-sm font-bold transition"
+            >
+              View Patent Abstract
+            </button>
+            <button 
+              onclick="copyCustomText('Priyanka, MS Fahad, R Chandra (2026). A SYSTEM AND A METHOD FOR COMPOSITE FEATURE FUSION BASED PREDICTION OF ENZYME kcat. IN Patent App. 202631044844.', 'Patent citation copied to clipboard!')"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#4c1d95] hover:bg-[#3b0764] text-white text-sm font-bold shadow-sm transition"
+            >
+              Copy Citation
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Complete Searchable & Filterable Publications & Patents Repository -->
+    <section id="publications">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Publications &amp; Patents Repository</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Complete bibliography indexed on Google Scholar — click any entry for abstract, BibTeX, or direct paper search</p>
+        </div>
+        <button onclick="exportAllBibTeX()" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#f5f3ff] hover:bg-[#ede9fe] dark:bg-purple-950/80 dark:hover:bg-purple-900 text-[#4c1d95] dark:text-purple-300 border border-purple-200 dark:border-purple-800 transition no-print">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+          </svg>
+          Download All (.bib)
+        </button>
+      </div>
+
+      <!-- Search, Category Tabs & Year Filter Bar -->
+      <div id="filter-controls" class="bg-white dark:bg-[#130d24] rounded-2xl p-4 sm:p-5 border border-purple-200/80 dark:border-purple-900/50 shadow-sm mb-6 space-y-4 no-print">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <!-- Keyword Search -->
+          <div class="md:col-span-9 relative">
+            <svg class="w-4 h-4 text-purple-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+            <input 
+              type="text" 
+              id="pub-search" 
+              placeholder="Search by title, co-author, journal, or keyword (e.g., EnzyCLIP, kcat, Bi-GRU, mustard)..." 
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#f5f3ff]/70 dark:bg-[#0b0716] border border-purple-200 dark:border-purple-800/70 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6d28d9] transition"
+            />
+          </div>
+
+          <!-- Year Filter -->
+          <div class="md:col-span-3">
+            <select 
+              id="year-filter" 
+              aria-label="Filter Publications by Year"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#f5f3ff]/70 dark:bg-[#0b0716] border border-purple-200 dark:border-purple-800/70 text-sm font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#6d28d9] transition"
+            >
+              <option value="all">All Years (2022–2026)</option>
+              <option value="2026">2026 (3)</option>
+              <option value="2025">2025 (1)</option>
+              <option value="2024">2024 (3)</option>
+              <option value="2023">2023 (2)</option>
+              <option value="2022">2022 (2)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="flex flex-wrap gap-2" id="category-tabs">
+          <button data-category="all" class="cat-btn active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[#4c1d95] text-white transition">
+            All (11)
+          </button>
+          <button data-category="Journal Article" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[#f5f3ff] dark:bg-purple-950/60 text-slate-700 dark:text-slate-300 hover:bg-[#ede9fe] dark:hover:bg-purple-900/60 transition">
+            Journal Articles (5)
+          </button>
+          <button data-category="Indian Patent" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[#f5f3ff] dark:bg-purple-950/60 text-slate-700 dark:text-slate-300 hover:bg-[#ede9fe] dark:hover:bg-purple-900/60 transition">
+            Indian Patent (1)
+          </button>
+          <button data-category="Conferences & Preprints" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[#f5f3ff] dark:bg-purple-950/60 text-slate-700 dark:text-slate-300 hover:bg-[#ede9fe] dark:hover:bg-purple-900/60 transition">
+            Conferences &amp; Preprints (5)
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Publications List -->
+      <div id="publications-container" class="space-y-4"></div>
+
+      <!-- Empty Filter State -->
+      <div id="empty-state" class="hidden bg-white dark:bg-[#130d24] rounded-2xl p-8 text-center border border-purple-200/80 dark:border-purple-900/50">
+        <p class="text-sm text-slate-500 dark:text-slate-400">No publications or patents match your current search or filter selection.</p>
+        <button id="reset-btn" class="mt-3 text-xs font-bold text-[#6d28d9] dark:text-purple-400 hover:underline">
+          Reset all filters
+        </button>
+      </div>
+    </section>
+
+    <!-- 8. Contact & Institutional Collaboration Section -->
+    <section id="contact" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Institutional Card (7 cols) -->
+      <div class="lg:col-span-7 bg-gradient-to-br from-[#3b0764] via-[#4c1d95] to-[#6d28d9] text-white rounded-3xl p-6 sm:p-9 shadow-md flex flex-col justify-between">
+        <div class="space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-white/15 text-purple-100 border border-white/20">
+            Institutional Affiliation &amp; Collaboration
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold leading-tight">
+            Academic &amp; Research Inquiries
+          </h2>
+          <p class="text-sm text-purple-100/90 leading-relaxed">
+            Open to interdisciplinary research collaborations in deep learning for enzyme kinetics, protein sequence modeling, transcriptomics, and computational biotechnology.
+          </p>
+
+          <div class="pt-2 space-y-3 text-sm">
+            <div class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-amber-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+              </svg>
+              <div>
+                <div class="font-bold">Department of Bioengineering &amp; Biotechnology</div>
+                <div class="text-purple-200 text-xs sm:text-sm">Birla Institute of Technology (BIT), Mesra, Ranchi — 835215, Jharkhand, India</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-amber-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="institutional-email" class="font-mono text-xs sm:text-sm bg-white/10 px-2.5 py-1 rounded-lg">priyanka@bitmesra.ac.in</span>
+                <button 
+                  onclick="copyCustomText(document.getElementById('institutional-email').textContent, 'Institutional email copied!')"
+                  class="px-3 py-1 rounded-lg bg-white text-[#4c1d95] hover:bg-purple-50 text-xs font-bold transition no-print"
+                >
+                  Copy Email
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-white/15 flex flex-wrap gap-2.5 no-print">
+          <a id="footer-scholar" href="https://scholar.google.com/scholar?q=Priyanka+%22BIT+Mesra%22+Enzyme+OR+EnzyCLIP" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition">
+            Google Scholar ↗
+          </a>
+          <a id="footer-orcid" href="https://orcid.org" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition">
+            ORCID iD ↗
+          </a>
+          <a id="footer-linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition">
+            LinkedIn ↗
+          </a>
+          <a id="footer-github" href="https://github.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition">
+            GitHub ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Direct Message Form (5 cols) -->
+      <div class="lg:col-span-5 bg-white dark:bg-[#130d24] rounded-3xl p-6 sm:p-8 border border-purple-200/80 dark:border-purple-900/50 shadow-sm no-print">
+        <h3 class="font-serif text-xl font-bold text-slate-900 dark:text-white">Send a Direct Message</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Request full-text reprints, model weights, or research collaboration</p>
+
+        <form id="inquiry-form" class="mt-5 space-y-4">
+          <div>
+            <label for="sender-name" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Name &amp; Affiliation</label>
+            <input type="text" id="sender-name" required placeholder="Dr. A. Sharma, IIT Delhi" class="w-full px-3.5 py-2.5 rounded-xl bg-[#f5f3ff]/60 dark:bg-[#0b0716] border border-purple-200 dark:border-purple-800/70 text-sm focus:outline-none focus:ring-2 focus:ring-[#6d28d9]" />
+          </div>
+
+          <div>
+            <label for="sender-email" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Institutional Email</label>
+            <input type="email" id="sender-email" required placeholder="researcher@institute.ac.in" class="w-full px-3.5 py-2.5 rounded-xl bg-[#f5f3ff]/60 dark:bg-[#0b0716] border border-purple-200 dark:border-purple-800/70 text-sm focus:outline-none focus:ring-2 focus:ring-[#6d28d9]" />
+          </div>
+
+          <div>
+            <label for="sender-message" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Message</label>
+            <textarea id="sender-message" rows="3" required placeholder="Inquiry regarding EnzyCLIP or enzyme kcat prediction..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#f5f3ff]/60 dark:bg-[#0b0716] border border-purple-200 dark:border-purple-800/70 text-sm focus:outline-none focus:ring-2 focus:ring-[#6d28d9]"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#4c1d95] hover:bg-[#3b0764] text-white text-sm font-bold shadow-sm transition">
+            Compose Email Inquiry
+          </button>
+        </form>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-purple-200/70 dark:border-purple-900/50 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+    <p>&copy; 2026 Priyanka &bull; PhD Scholar, Department of Bioengineering &amp; Biotechnology, Birla Institute of Technology (BIT), Mesra.</p>
+  </footer>
+
+  <!-- Publication Detail Modal -->
+  <div id="paper-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white dark:bg-[#130d24] w-full max-w-2xl rounded-3xl border border-purple-200 dark:border-purple-800 shadow-2xl overflow-hidden animate-fadeIn">
+      <div class="bg-gradient-to-r from-[#4c1d95] to-[#6d28d9] px-6 py-4 flex items-center justify-between text-white">
+        <span id="modal-badge" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15">Publication Details</span>
+        <button onclick="closePaperModal()" aria-label="Close Modal" class="p-1.5 rounded-lg hover:bg-white/20 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-7 space-y-4 max-h-[80vh] overflow-y-auto">
+        <h3 id="modal-title" class="font-serif text-xl font-bold text-slate-900 dark:text-white leading-snug"></h3>
+        <p id="modal-authors" class="text-sm text-slate-700 dark:text-slate-300"></p>
+        <p id="modal-venue" class="text-xs sm:text-sm italic font-medium text-[#6d28d9] dark:text-purple-300"></p>
+
+        <div class="bg-[#f5f3ff]/80 dark:bg-[#0b0716] rounded-2xl p-4 border border-purple-200/80 dark:border-purple-900/60">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#4c1d95] dark:text-purple-400 mb-1.5">Research Summary &amp; Key Contribution</div>
+          <p id="modal-abstract" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">BibTeX Entry</span>
+            <button id="modal-copy-bibtex" class="text-xs font-bold text-[#6d28d9] dark:text-purple-400 hover:underline">Copy BibTeX</button>
+          </div>
+          <pre id="modal-bibtex" class="text-[11px] font-mono bg-slate-900 text-purple-200 p-3.5 rounded-xl overflow-x-auto"></pre>
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-end gap-2.5 border-t border-purple-100 dark:border-purple-900/50">
+          <button id="modal-copy-citation" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-[#f5f3ff] hover:bg-[#ede9fe] dark:bg-purple-950 text-[#4c1d95] dark:text-purple-300 border border-purple-200 dark:border-purple-800 transition">
+            Copy Citation
+          </button>
+          <a id="modal-read-link" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-[#4c1d95] hover:bg-[#3b0764] text-white transition">
+            Read Paper / Search Scholar ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating English-Only AI Research Assistant Widget -->
+  <div id="ai-chat-widget" class="fixed bottom-5 right-5 z-40 no-print">
+    <!-- Chat Window -->
+    <div id="ai-chat-window" class="hidden mb-3 w-80 sm:w-96 bg-white dark:bg-[#130d24] rounded-3xl shadow-2xl border border-purple-200 dark:border-purple-800 overflow-hidden">
+      <div class="bg-gradient-to-r from-[#4c1d95] to-[#6d28d9] px-4 py-3.5 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center font-serif font-bold text-sm text-amber-300">AI</span>
+          <div>
+            <div class="text-xs font-bold">Research Assistant</div>
+            <div class="text-[10px] text-purple-200">Ask about Priyanka's papers &amp; patent</div>
+          </div>
+        </div>
+        <button onclick="toggleAIChat()" aria-label="Close Assistant" class="p-1 rounded-lg hover:bg-white/20 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Messages Feed -->
+      <div id="ai-messages" class="p-4 h-64 overflow-y-auto space-y-3 text-xs bg-[#f5f3ff]/40 dark:bg-[#0b0716]/60">
+        <div class="bg-white dark:bg-[#1d1436] p-3 rounded-2xl rounded-tl-xs border border-purple-100 dark:border-purple-800/60 text-slate-700 dark:text-slate-200 leading-relaxed shadow-2xs">
+          Welcome! I am Priyanka's academic portfolio assistant. Ask me about her <strong>EnzyCLIP</strong> deep learning models, <strong>Indian Patent (2026)</strong>, <strong>BIT Mesra</strong> affiliation, or publications.
+        </div>
+      </div>
+
+      <!-- Quick Prompt Chips -->
+      <div class="px-3 py-2 bg-white dark:bg-[#130d24] border-t border-purple-100 dark:border-purple-900/50 flex flex-wrap gap-1.5">
+        <button onclick="askQuickQuestion('Explain EnzyCLIP')" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#f5f3ff] hover:bg-[#ede9fe] dark:bg-purple-950 text-[#4c1d95] dark:text-purple-300 border border-purple-200 dark:border-purple-800 transition">
+          Explain EnzyCLIP
+        </button>
+        <button onclick="askQuickQuestion('Indian Patent 2026')" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#f5f3ff] hover:bg-[#ede9fe] dark:bg-purple-950 text-[#4c1d95] dark:text-purple-300 border border-purple-200 dark:border-purple-800 transition">
+          Indian Patent 2026
+        </button>
+        <button onclick="askQuickQuestion('Research Focus')" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#f5f3ff] hover:bg-[#ede9fe] dark:bg-purple-950 text-[#4c1d95] dark:text-purple-300 border border-purple-200 dark:border-purple-800 transition">
+          Research Focus
+        </button>
+        <button onclick="askQuickQuestion('Publications Summary')" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#f5f3ff] hover:bg-[#ede9fe] dark:bg-purple-950 text-[#4c1d95] dark:text-purple-300 border border-purple-200 dark:border-purple-800 transition">
+          Publications
+        </button>
+      </div>
+
+      <!-- Input Box -->
+      <form id="ai-chat-form" class="p-2.5 bg-white dark:bg-[#130d24] border-t border-purple-100 dark:border-purple-900/50 flex gap-2">
+        <input type="text" id="ai-input" placeholder="Ask a question..." class="flex-1 px-3 py-2 rounded-xl bg-[#f5f3ff] dark:bg-[#0b0716] border border-purple-200 dark:border-purple-800 text-xs focus:outline-none focus:ring-1 focus:ring-[#6d28d9]" />
+        <button type="submit" class="px-3.5 py-2 rounded-xl bg-[#4c1d95] hover:bg-[#3b0764] text-white text-xs font-bold transition">
+          Ask
+        </button>
+      </form>
+    </div>
+
+    <!-- Floating Trigger Button -->
+    <button onclick="toggleAIChat()" class="ml-auto flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-[#4c1d95] to-[#6d28d9] hover:from-[#3b0764] hover:to-[#4c1d95] text-white shadow-xl border border-purple-300/30 text-xs font-bold transition">
+      <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+      </svg>
+      <span>Research AI</span>
+    </button>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    // =========================================================================
+    // 1. SINGLE-BLOCK PROFILE CONFIGURATION
+    // Update any URL, email, or photo path here to apply across the entire page.
+    // =========================================================================
+    const PROFILE_CONFIG = {
+      name: "Priyanka",
+      role: "PhD Scholar, Dept. of Bioengineering & Biotechnology",
+      institution: "Birla Institute of Technology (BIT), Mesra, Ranchi",
+      email: "priyanka@bitmesra.ac.in",
+      scholarUrl: "https://scholar.google.com/scholar?q=Priyanka+%22BIT+Mesra%22+Enzyme+OR+EnzyCLIP",
+      orcidUrl: "https://orcid.org",
+      linkedinUrl: "https://www.linkedin.com",
+      githubUrl: "https://github.com",
+      photoUrl: "" // Optional: Set to "priyanka.jpg" when hosting with a local portrait image
+    };
+
+    // Apply PROFILE_CONFIG values to DOM links & avatar
+    function applyProfileConfig() {
+      const scholarLinks = [document.getElementById('link-scholar'), document.getElementById('footer-scholar')];
+      scholarLinks.forEach(el => { if (el && PROFILE_CONFIG.scholarUrl) el.href = PROFILE_CONFIG.scholarUrl; });
+
+      const orcidLinks = [document.getElementById('link-orcid'), document.getElementById('footer-orcid')];
+      orcidLinks.forEach(el => { if (el && PROFILE_CONFIG.orcidUrl) el.href = PROFILE_CONFIG.orcidUrl; });
+
+      const linkedinLinks = [document.getElementById('link-linkedin'), document.getElementById('footer-linkedin')];
+      linkedinLinks.forEach(el => { if (el && PROFILE_CONFIG.linkedinUrl) el.href = PROFILE_CONFIG.linkedinUrl; });
+
+      const githubLinks = [document.getElementById('link-github'), document.getElementById('footer-github')];
+      githubLinks.forEach(el => { if (el && PROFILE_CONFIG.githubUrl) el.href = PROFILE_CONFIG.githubUrl; });
+
+      const emailEl = document.getElementById('institutional-email');
+      if (emailEl && PROFILE_CONFIG.email) emailEl.textContent = PROFILE_CONFIG.email;
+
+      if (PROFILE_CONFIG.photoUrl) {
+        const avatarContainer = document.getElementById('avatar-container');
+        avatarContainer.innerHTML = `<img src="${PROFILE_CONFIG.photoUrl}" alt="${PROFILE_CONFIG.name}" class="w-full h-full object-cover rounded-full" onerror="this.parentElement.innerHTML='<div class=\\'w-full h-full rounded-full bg-[#f5f3ff] flex items-center justify-center font-serif text-4xl font-bold text-[#4c1d95]\\'>P</div>'" />`;
+      }
+    }
+
+    // =========================================================================
+    // 2. COMPLETE PUBLICATIONS & PATENT DATASET (All 11 Google Scholar Records)
+    // =========================================================================
+    const publications = [
+      {
+        id: 1,
+        year: "2026",
+        typeBadge: "Journal Article",
+        filterGroup: "Journal Article",
+        title: "A Deep Learning Multi-Attention Bi-GRU Framework for kcat Prediction with Segmentation-Based Insights",
+        authors: "Priyanka, R Chandra, MS Fahad, R Oraon, A Ranjan",
+        venue: "Enzyme and Microbial Technology, 110913, 2026",
+        citations: 0,
+        abstract: "Presents a segmentation-based Multi-Attention Bidirectional Gated Recurrent Unit (Bi-GRU) deep learning architecture that predicts enzyme catalytic turnover numbers (kcat) directly from primary protein sequences and substrate representations while highlighting functionally critical catalytic segments.",
+        bibtexKey: "priyanka2026bigru",
+        paperUrl: "https://scholar.google.com/scholar?q=%22A+Deep+Learning+Multi-Attention+Bi-GRU+Framework+for+kcat+Prediction+with+Segmentation-Based+Insights%22"
+      },
+      {
+        id: 2,
+        year: "2026",
+        typeBadge: "Journal Article",
+        filterGroup: "Journal Article",
+        title: "ENZYCLIPKI: A CONTRASTIVE AND REGRESSION BASED DEEP LEARNING FRAMEWORK FOR PREDICTING ENZYME INHIBITOR BINDING AFFINITY",
+        authors: "Priyanka, MS Fahad, A Kumar, R Chandra",
+        venue: "Recent Advances in Artificial Intelligence, Mathematical Sciences and ..., 2026",
+        citations: 0,
+        abstract: "Introduces EnzyCLIPKi, a hybrid contrastive learning and regression framework designed to align enzyme sequence embeddings with small-molecule inhibitor representations for high-accuracy prediction of enzyme-inhibitor dissociation constants (Ki).",
+        bibtexKey: "priyanka2026enzyclipki",
+        paperUrl: "https://scholar.google.com/scholar?q=%22ENZYCLIPKI:+A+CONTRASTIVE+AND+REGRESSION+BASED+DEEP+LEARNING+FRAMEWORK+FOR+PREDICTING+ENZYME+INHIBITOR+BINDING+AFFINITY%22"
+      },
+      {
+        id: 5,
+        year: "2026",
+        typeBadge: "Indian Patent",
+        filterGroup: "Indian Patent",
+        title: "A SYSTEM AND A METHOD FOR COMPOSITE FEATURE FUSION BASED PREDICTION OF ENZYME kcat",
+        authors: "Priyanka, MS Fahad, R Chandra",
+        venue: "IN Patent App. 202631044844, 2026",
+        citations: 0,
+        abstract: "Patented computational system and method combining sequence-derived evolutionary embeddings, physicochemical descriptors, and substrate molecular features through composite feature fusion for rapid in-silico estimation of enzyme kcat values.",
+        bibtexKey: "priyanka2026patent",
+        paperUrl: "https://scholar.google.com/scholar?q=%22A+SYSTEM+AND+A+METHOD+FOR+COMPOSITE+FEATURE+FUSION+BASED+PREDICTION+OF+ENZYME+kcat%22"
+      },
+      {
+        id: 4,
+        year: "2025",
+        typeBadge: "Preprint",
+        filterGroup: "Conferences & Preprints",
+        title: "EnzyCLIP: A Cross-Attention Dual-Encoder Framework with Contrastive Learning for Predicting Enzyme Kinetic Constants",
+        authors: "AA Khan, MS Fahad, Priyanka, R Chandra, C Singh",
+        venue: "arXiv preprint arXiv:2512.00879, 2025",
+        citations: 1,
+        abstract: "Proposes EnzyCLIP, a cross-attention dual-encoder architecture trained with multimodal contrastive objectives to jointly model enzyme sequences and substrate structures for accurate kinetic parameter prediction.",
+        bibtexKey: "khan2025enzyclip",
+        paperUrl: "https://arxiv.org/abs/2512.00879"
+      },
+      {
+        id: 3,
+        year: "2024",
+        typeBadge: "Journal Article",
+        filterGroup: "Journal Article",
+        title: "Microbial allies: exploring fungal endophytes for biosynthesis of terpenoid indole alkaloids",
+        authors: "JP Khalkho, A Beck, Priyanka, B Panna, R Chandra",
+        venue: "Archives of Microbiology 206 (8), 346, 2024",
+        citations: 10,
+        abstract: "Comprehensive investigation into endophytic fungi as sustainable microbial bio-factories for producing pharmaceutically valuable terpenoid indole alkaloids (TIAs), detailing biosynthetic pathways and metabolic engineering strategies.",
+        bibtexKey: "khalkho2024microbial",
+        paperUrl: "https://scholar.google.com/scholar?q=%22Microbial+allies:+exploring+fungal+endophytes+for+biosynthesis+of+terpenoid+indole+alkaloids%22"
+      },
+      {
+        id: 7,
+        year: "2024",
+        typeBadge: "Journal Article",
+        filterGroup: "Journal Article",
+        title: "High-throughput screening identifies robust root trait in Indian mustard seedlings grown under salinity stress",
+        authors: "S Roy, Priyanka, AN Sahi, R Radhamani, R Kumar",
+        venue: "Genetic Resources and Crop Evolution 71 (5), 1869-1882, 2024",
+        citations: 0,
+        abstract: "Evaluates seedling root architectural traits across Indian mustard (Brassica juncea) accessions under controlled salinity stress using high-throughput phenotyping to identify salt-tolerant germplasm.",
+        bibtexKey: "roy2024highthroughput",
+        paperUrl: "https://scholar.google.com/scholar?q=%22High-throughput+screening+identifies+robust+root+trait+in+Indian+mustard+seedlings+grown+under+salinity+stress%22"
+      },
+      {
+        id: 6,
+        year: "2024",
+        typeBadge: "Conference",
+        filterGroup: "Conferences & Preprints",
+        title: "Leveraging Multi-Attention Enhanced Deep Learning for Predicting Enzyme Turnover and Catalytic Efficiency",
+        authors: "Priyanka, MS Fahad, R Chandra",
+        venue: "International Conference on Emerging Trends in Translational Bioinformatics ..., 2024",
+        citations: 0,
+        abstract: "Demonstrates how multi-head attention mechanisms improve sequence-to-function mapping for predicting enzyme catalytic turnover (kcat) and catalytic efficiency (kcat/Km).",
+        bibtexKey: "priyanka2024leveraging",
+        paperUrl: "https://scholar.google.com/scholar?q=%22Leveraging+Multi-Attention+Enhanced+Deep+Learning+for+Predicting+Enzyme+Turnover+and+Catalytic+Efficiency%22"
+      },
+      {
+        id: 9,
+        year: "2023",
+        typeBadge: "Journal Article",
+        filterGroup: "Journal Article",
+        title: "Synergizing Enzyme Dynamics with Artificial Intelligence and Machine Learning: Paving the Way for Sustainable Development",
+        authors: "Priyanka, U Prasad, R Chandra",
+        venue: "International Journal of Advance and Applied Research 4 (No.42), 122-125, 2023",
+        citations: 0,
+        abstract: "Explores the convergence of machine learning, molecular enzyme dynamics, and biocatalysis to accelerate green industrial bioprocesses and sustainable biotechnology.",
+        bibtexKey: "priyanka2023synergizing_journal",
+        paperUrl: "https://scholar.google.com/scholar?q=%22Synergizing+Enzyme+Dynamics+with+Artificial+Intelligence+and+Machine+Learning:+Paving+the+Way+for+Sustainable+Development%22"
+      },
+      {
+        id: 8,
+        year: "2023",
+        typeBadge: "Conference",
+        filterGroup: "Conferences & Preprints",
+        title: "Synergizing Enzyme Dynamics with Artificial Intelligence and Machine Learning: Paving the Way for Sustainable Development",
+        authors: "Priyanka, U Prasad, R Chandra",
+        venue: "International E-Conference Science Technology and Society: A Global ..., 2023",
+        citations: 0,
+        abstract: "Conference presentation examining AI-driven rational enzyme design and kinetic parameter modeling for sustainable industrial applications.",
+        bibtexKey: "priyanka2023synergizing_conf",
+        paperUrl: "https://scholar.google.com/scholar?q=%22Synergizing+Enzyme+Dynamics+with+Artificial+Intelligence+and+Machine+Learning%22+Priyanka"
+      },
+      {
+        id: 10,
+        year: "2022",
+        typeBadge: "Conference",
+        filterGroup: "Conferences & Preprints",
+        title: "HIGH THROUGHPUT SCREENING OF SEEDLING GROWTH IN INDIAN MUSTARD (Brassica juncea) UNDER SALINE CONDITION",
+        authors: "S Roy, Priyanka, AN Sahi, R Jalli, R Kumar",
+        venue: "National Conference on Plant Genetic Resources Management, New Delhi, India, 2022",
+        citations: 0,
+        abstract: "Presents early seedling vigor and morphometric screening results for Brassica juncea genotypes subjected to saline stress conditions.",
+        bibtexKey: "roy2022highthroughput",
+        paperUrl: "https://scholar.google.com/scholar?q=%22HIGH+THROUGHPUT+SCREENING+OF+SEEDLING+GROWTH+IN+INDIAN+MUSTARD%22+Priyanka"
+      },
+      {
+        id: 11,
+        year: "2022",
+        typeBadge: "Conference",
+        filterGroup: "Conferences & Preprints",
+        title: "Salinity Tolerance of Indian Mustard",
+        authors: "SK Sahoti Roy, Priyanka, A N Sahi, Radhamani Jalli",
+        venue: "IGBC/Igntu Tezpur University, 2022",
+        citations: 0,
+        abstract: "Investigates physiological and morphological salinity tolerance responses across diverse Indian mustard lines.",
+        bibtexKey: "roy2022salinity",
+        paperUrl: "https://scholar.google.com/scholar?q=%22Salinity+Tolerance+of+Indian+Mustard%22+Priyanka"
+      }
+    ];
+
+    let selectedCategory = 'all';
+    let selectedYear = 'all';
+    let searchQuery = '';
+
+    function highlightAuthor(authors) {
+      return authors.replace(/\b(Priyanka)\b/g, '<strong class="text-[#4c1d95] dark:text-purple-300 font-bold">$1</strong>');
+    }
+
+    function getTypeBadgeClasses(type) {
+      if (type === 'Indian Patent') {
+        return 'bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-300 border-amber-300 dark:border-amber-800';
+      }
+      if (type === 'Journal Article') {
+        return 'bg-[#f5f3ff] dark:bg-purple-950/80 text-[#4c1d95] dark:text-purple-300 border-purple-200 dark:border-purple-800';
+      }
+      return 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+    }
+
+    function generateBibTeX(pub) {
+      const entryType = pub.typeBadge === 'Indian Patent' ? 'misc' : (pub.typeBadge === 'Journal Article' ? 'article' : 'inproceedings');
+      const venueField = pub.typeBadge === 'Journal Article' ? 'journal' : (pub.typeBadge === 'Indian Patent' ? 'howpublished' : 'booktitle');
+      return `@${entryType}{${pub.bibtexKey},\n  title = {${pub.title}},\n  author = {${pub.authors}},\n  ${venueField} = {${pub.venue}},\n  year = {${pub.year}}\n}`;
+    }
+
+    // Render Publications List
+    function renderList() {
+      const container = document.getElementById('publications-container');
+      const emptyState = document.getElementById('empty-state');
+
+      const filtered = publications.filter(pub => {
+        const matchCat = selectedCategory === 'all' || pub.filterGroup === selectedCategory;
+        const matchYear = selectedYear === 'all' || pub.year === selectedYear;
+        const q = searchQuery.toLowerCase().trim();
+        const matchSearch = !q ||
+          pub.title.toLowerCase().includes(q) ||
+          pub.authors.toLowerCase().includes(q) ||
+          pub.venue.toLowerCase().includes(q) ||
+          pub.typeBadge.toLowerCase().includes(q);
+        return matchCat && matchYear && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      container.innerHTML = filtered.map(pub => `
+        <article class="pub-card bg-white dark:bg-[#130d24] rounded-2xl p-5 sm:p-6 border border-purple-200/80 dark:border-purple-900/50 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#4c1d95] text-white">
+                ${pub.year}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-bold border ${getTypeBadgeClasses(pub.typeBadge)}">
+                ${pub.typeBadge}
+              </span>
+              ${pub.citations > 0 ? `
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70">
+                  Cited by ${pub.citations}
+                </span>
+              ` : ''}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <button 
+                onclick="openPaperModal(${pub.id})"
+                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-[#f5f3ff] dark:bg-purple-950/50 dark:hover:bg-purple-900/70 text-slate-700 dark:text-purple-200 border border-purple-200 dark:border-purple-800/70 transition"
+              >
+                View Details
+              </button>
+
+              <button 
+                onclick="copyCitationById(${pub.id})"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#f5f3ff] hover:bg-[#ede9fe] dark:bg-purple-950/80 dark:hover:bg-purple-900 text-[#4c1d95] dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 transition"
+              >
+                Copy Citation
+              </button>
+
+              <a 
+                href="${pub.paperUrl}" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#6d28d9] hover:bg-[#4c1d95] text-white transition"
+              >
+                Read Paper ↗
+              </a>
+            </div>
+          </div>
+
+          <h3 onclick="openPaperModal(${pub.id})" class="font-serif text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug cursor-pointer hover:text-[#6d28d9] dark:hover:text-purple-300 transition">
+            ${pub.title}
+          </h3>
+
+          <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            ${highlightAuthor(pub.authors)}
+          </p>
+
+          <p class="mt-1 text-xs sm:text-sm italic text-slate-500 dark:text-slate-400">
+            ${pub.venue}
+          </p>
+        </article>
+      `).join('');
+    }
+
+    // Toast Helper
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2600);
+    }
+
+    // Clipboard Copy Helper
+    function copyCustomText(text, successMsg) {
+      const el = document.createElement('textarea');
+      el.value = text;
+      el.style.position = 'fixed';
+      el.style.opacity = '0';
+      document.body.appendChild(el);
+      el.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Unable to copy text.');
+      }
+      document.body.removeChild(el);
+    }
+
+    function copyCitationById(id) {
+      const item = publications.find(p => p.id === id);
+      if (!item) return;
+      const citation = `${item.authors} (${item.year}). "${item.title}." ${item.venue}.`;
+      copyCustomText(citation, 'Formatted citation copied!');
+    }
+
+    // Export All Publications as .bib File
+    function exportAllBibTeX() {
+      const bibContent = publications.map(generateBibTeX).join('\n\n');
+      const blob = new Blob([bibContent], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Priyanka_BIT_Mesra_Publications.bib';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded Priyanka_BIT_Mesra_Publications.bib');
+    }
+
+    // Publication Details Modal Logic
+    function openPaperModal(id) {
+      const pub = publications.find(p => p.id === id);
+      if (!pub) return;
+
+      document.getElementById('modal-badge').textContent = `${pub.typeBadge} • ${pub.year}`;
+      document.getElementById('modal-title').textContent = pub.title;
+      document.getElementById('modal-authors').innerHTML = `<strong>Authors:</strong> ${highlightAuthor(pub.authors)}`;
+      document.getElementById('modal-venue').textContent = pub.venue;
+      document.getElementById('modal-abstract').textContent = pub.abstract;
+
+      const bibtex = generateBibTeX(pub);
+      document.getElementById('modal-bibtex').textContent = bibtex;
+
+      document.getElementById('modal-copy-bibtex').onclick = () => copyCustomText(bibtex, 'BibTeX entry copied!');
+      document.getElementById('modal-copy-citation').onclick = () => copyCitationById(pub.id);
+      document.getElementById('modal-read-link').href = pub.paperUrl;
+
+      const modal = document.getElementById('paper-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePaperModal() {
+      const modal = document.getElementById('paper-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('paper-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'paper-modal') closePaperModal();
+    });
+
+    // Filter & Search Listeners
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.classList.remove('bg-[#4c1d95]', 'text-white', 'active');
+          b.classList.add('bg-[#f5f3ff]', 'dark:bg-purple-950/60', 'text-slate-700', 'dark:text-slate-300');
+        });
+        btn.classList.remove('bg-[#f5f3ff]', 'dark:bg-purple-950/60', 'text-slate-700', 'dark:text-slate-300');
+        btn.classList.add('bg-[#4c1d95]', 'text-white', 'active');
+        selectedCategory = btn.getAttribute('data-category');
+        renderList();
+      });
+    });
+
+    document.getElementById('pub-search').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderList();
+    });
+
+    document.getElementById('year-filter').addEventListener('change', (e) => {
+      selectedYear = e.target.value;
+      renderList();
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      selectedCategory = 'all';
+      selectedYear = 'all';
+      searchQuery = '';
+      document.getElementById('pub-search').value = '';
+      document.getElementById('year-filter').value = 'all';
+      document.querySelector('[data-category="all"]').click();
+    });
+
+    // Theme & Mobile Menu Controls
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    // Mailto Inquiry Form Handler
+    document.getElementById('inquiry-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      const email = document.getElementById('sender-email').value.trim();
+      const message = document.getElementById('sender-message').value.trim();
+      const subject = encodeURIComponent(`Research Inquiry from ${name}`);
+      const body = encodeURIComponent(`Name & Affiliation: ${name}\nSender Email: ${email}\n\nMessage:\n${message}`);
+      window.location.href = `mailto:${PROFILE_CONFIG.email}?subject=${subject}&body=${body}`;
+      showToast('Opening your email client...');
+      e.target.reset();
+    });
+
+    // =========================================================================
+    // 3. HERO VISUAL SWITCHER & INTERACTIVE 3D ENZYME ACTIVE-SITE SIMULATION
+    // =========================================================================
+    function switchHeroVisual(tab) {
+      const enzymePanel = document.getElementById('visual-enzyme-panel');
+      const enzyclipPanel = document.getElementById('visual-enzyclip-panel');
+      const enzymeBtn = document.getElementById('tab-enzyme-btn');
+      const enzyclipBtn = document.getElementById('tab-enzyclip-btn');
+
+      if (tab === 'enzyme') {
+        enzymePanel.classList.remove('hidden');
+        enzyclipPanel.classList.add('hidden');
+        enzymeBtn.classList.add('bg-gradient-to-r', 'from-[#4c1d95]', 'to-[#7c3aed]', 'text-white', 'shadow-xs');
+        enzymeBtn.classList.remove('text-purple-300');
+        enzyclipBtn.classList.remove('bg-gradient-to-r', 'from-[#4c1d95]', 'to-[#7c3aed]', 'text-white', 'shadow-xs');
+        enzyclipBtn.classList.add('text-purple-300');
+      } else {
+        enzyclipPanel.classList.remove('hidden');
+        enzymePanel.classList.add('hidden');
+        enzyclipBtn.classList.add('bg-gradient-to-r', 'from-[#4c1d95]', 'to-[#7c3aed]', 'text-white', 'shadow-xs');
+        enzyclipBtn.classList.remove('text-purple-300');
+        enzymeBtn.classList.remove('bg-gradient-to-r', 'from-[#4c1d95]', 'to-[#7c3aed]', 'text-white', 'shadow-xs');
+        enzymeBtn.classList.add('text-purple-300');
+      }
+    }
+
+    function init3DEnzymeSimulation() {
+      const canvas = document.getElementById('enzyme-3d-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = canvas.width = canvas.parentElement.clientWidth;
+      let height = canvas.height = canvas.parentElement.clientHeight;
+
+      window.addEventListener('resize', () => {
+        if (!canvas.parentElement) return;
+        width = canvas.width = canvas.parentElement.clientWidth;
+        height = canvas.height = canvas.parentElement.clientHeight;
+      });
+
+      // 3D Rotation State
+      let rotY = 0.4;
+      let rotX = 0.25;
+      let isDragging = false;
+      let lastX = 0;
+      let lastY = 0;
+      let pulsePhase = 0;
+
+      canvas.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+      });
+      window.addEventListener('pointerup', () => { isDragging = false; });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        rotY += dx * 0.009;
+        rotX += dy * 0.009;
+        lastX = e.clientX;
+        lastY = e.clientY;
+      });
+
+      // Build 3D Alpha-Helix & Beta-Loop Backbone Coordinates
+      const backboneNodes = [];
+      const totalNodes = 56;
+      for (let i = 0; i < totalNodes; i++) {
+        const t = (i / totalNodes) * Math.PI * 4;
+        const radius = 58 + Math.sin(t * 1.5) * 26;
+        const x = Math.cos(t) * radius;
+        const y = (i - totalNodes / 2) * 2.4 + Math.cos(t * 2) * 14;
+        const z = Math.sin(t) * radius;
+        backboneNodes.push({ x, y, z, index: i });
+      }
+
+      // Catalytic Triad Active-Site Residues
+      const triadResidues = [
+        { label: "His-57", x: -24, y: -22, z: 18, color: "#c4b5fd" },
+        { label: "Ser-195", x: 26, y: -16, z: -14, color: "#a78bfa" },
+        { label: "Asp-102", x: 0, y: 28, z: 12, color: "#ddd6fe" }
+      ];
+
+      // Docked Gold Substrate Ring Vertices
+      const ligandVertices = [];
+      for (let k = 0; k < 6; k++) {
+        const angle = (k / 6) * Math.PI * 2;
+        ligandVertices.push({
+          x: Math.cos(angle) * 15,
+          y: Math.sin(angle) * 15,
+          z: (k % 2 === 0 ? 4 : -4)
+        });
+      }
+
+      function project3D(pt) {
+        // Rotate around X
+        const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+        const y1 = pt.y * cosX - pt.z * sinX;
+        const z1 = pt.y * sinX + pt.z * cosX;
+
+        // Rotate around Y
+        const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+        const x2 = pt.x * cosY + z1 * sinY;
+        const z2 = -pt.x * sinY + z1 * cosY;
+
+        const fov = 260;
+        const scale = fov / (fov + z2 + 130);
+        return {
+          x: width / 2 + x2 * scale * 1.45,
+          y: height / 2 + y1 * scale * 1.45,
+          z: z2,
+          scale
+        };
+      }
+
+      function render3DScene() {
+        ctx.clearRect(0, 0, width, height);
+        if (!isDragging) rotY += 0.006;
+        pulsePhase += 0.04;
+
+        // Ambient Active-Site Radial Glow
+        const grad = ctx.createRadialGradient(width / 2, height / 2, 8, width / 2, height / 2, 95);
+        grad.addColorStop(0, "rgba(251, 191, 36, 0.25)");
+        grad.addColorStop(0.55, "rgba(124, 58, 237, 0.14)");
+        grad.addColorStop(1, "rgba(11, 7, 22, 0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        // Project Backbone Ribbon
+        const projectedRibbon = backboneNodes.map(project3D);
+
+        // Draw Continuous Purple Ribbon Strands
+        for (let i = 0; i < projectedRibbon.length - 1; i++) {
+          const p1 = projectedRibbon[i];
+          const p2 = projectedRibbon[i + 1];
+          const depthAlpha = Math.max(0.25, Math.min(0.95, 0.65 - p1.z / 180));
+
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = i % 2 === 0
+            ? `rgba(139, 92, 246, ${depthAlpha})`
+            : `rgba(109, 40, 217, ${depthAlpha})`;
+          ctx.lineWidth = Math.max(3, 8 * p1.scale);
+          ctx.lineCap = "round";
+          ctx.stroke();
+        }
+
+        // Draw Catalytic Triad & Hydrogen Bonds to Center
+        const centerProj = project3D({ x: 0, y: 0, z: 0 });
+        triadResidues.forEach(res => {
+          const rp = project3D(res);
+
+          // Hydrogen Bond Dashed Line to Substrate
+          ctx.beginPath();
+          ctx.setLineDash([3, 3]);
+          ctx.moveTo(rp.x, rp.y);
+          ctx.lineTo(centerProj.x, centerProj.y);
+          ctx.strokeStyle = "rgba(251, 191, 36, 0.65)";
+          ctx.lineWidth = 1.3;
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Residue Sphere
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, 5 * rp.scale, 0, Math.PI * 2);
+          ctx.fillStyle = res.color;
+          ctx.fill();
+
+          // Residue Label
+          ctx.fillStyle = "#ede9fe";
+          ctx.font = "bold 10px monospace";
+          ctx.fillText(res.label, rp.x + 7, rp.y + 3);
+        });
+
+        // Draw Docked Gold Ligand Ring
+        const floatOffset = Math.sin(pulsePhase) * 2.5;
+        const projLigand = ligandVertices.map(v => project3D({ x: v.x, y: v.y + floatOffset, z: v.z }));
+
+        ctx.beginPath();
+        projLigand.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.closePath();
+        ctx.fillStyle = "rgba(245, 158, 11, 0.35)";
+        ctx.fill();
+        ctx.strokeStyle = "#fde68a";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        projLigand.forEach(pt => {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 3 * pt.scale, 0, Math.PI * 2);
+          ctx.fillStyle = "#fbbf24";
+          ctx.fill();
+        });
+
+        requestAnimationFrame(render3DScene);
+      }
+
+      render3DScene();
+    }
+
+    // =========================================================================
+    // 4. ENGLISH-ONLY AI RESEARCH ASSISTANT
+    // =========================================================================
+    function toggleAIChat() {
+      const win = document.getElementById('ai-chat-window');
+      win.classList.toggle('hidden');
+    }
+
+    function appendAIMessage(text, isUser = false) {
+      const container = document.getElementById('ai-messages');
+      const div = document.createElement('div');
+      if (isUser) {
+        div.className = "ml-auto max-w-[85%] bg-[#4c1d95] text-white p-3 rounded-2xl rounded-tr-xs leading-relaxed shadow-2xs";
+        div.textContent = text;
+      } else {
+        div.className = "mr-auto max-w-[90%] bg-white dark:bg-[#1d1436] p-3 rounded-2xl rounded-tl-xs border border-purple-100 dark:border-purple-800/60 text-slate-700 dark:text-slate-200 leading-relaxed shadow-2xs";
+        div.innerHTML = text;
+      }
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function getAIResponse(query) {
+      const q = query.toLowerCase();
+      if (q.includes('enzyclip') || q.includes('ki')) {
+        return "<strong>EnzyCLIP</strong> (2025) &amp; <strong>EnzyCLIPKi</strong> (2026) are contrastive dual-encoder and cross-attention deep learning frameworks co-authored by Priyanka that align enzyme protein sequences with substrate/inhibitor graphs to predict kinetic turnover (<em>k</em><sub>cat</sub>) and inhibitor binding affinity (<em>K</em><sub>i</sub>).";
+      }
+      if (q.includes('patent') || q.includes('202631044844') || q.includes('fusion')) {
+        return "Priyanka is a co-inventor on Indian Patent Application <strong>202631044844</strong> (2026): <em>'A System and a Method for Composite Feature Fusion Based Prediction of Enzyme kcat'</em>, alongside MS Fahad and R Chandra.";
+      }
+      if (q.includes('focus') || q.includes('research') || q.includes('interest') || q.includes('skill')) {
+        return "Priyanka's core research areas at <strong>BIT Mesra</strong> include <strong>Machine &amp; Deep Learning</strong> for computational enzymology, <strong>Enzyme Engineering</strong>, <strong>NGS &amp; RNA-Seq</strong> transcriptomics, and <strong>Plant Metabolic Engineering</strong>.";
+      }
+      if (q.includes('publication') || q.includes('paper') || q.includes('scholar') || q.includes('mustard')) {
+        return "She has <strong>11 scholarly works</strong> indexed on Google Scholar (2022–2026), including papers in <em>Enzyme and Microbial Technology</em>, <em>Archives of Microbiology</em>, <em>Genetic Resources and Crop Evolution</em>, and an Indian Patent. You can download the full <strong>.bib</strong> file in the Publications section.";
+      }
+      if (q.includes('contact') || q.includes('email') || q.includes('bit') || q.includes('mesra')) {
+        return `Priyanka is a PhD Scholar in the Department of Bioengineering &amp; Biotechnology at <strong>BIT Mesra, Ranchi</strong>. You can reach her via institutional email at <strong>${PROFILE_CONFIG.email}</strong>.`;
+      }
+      return "Priyanka is a PhD Scholar at <strong>BIT Mesra</strong> researching AI-driven enzyme kinetics (<em>EnzyCLIP</em>, <em>Bi-GRU</em>), NGS/RNA-Seq, and plant metabolic engineering. Try asking about <strong>EnzyCLIP</strong>, her <strong>Indian Patent</strong>, or <strong>Publications</strong>!";
+    }
+
+    function askQuickQuestion(question) {
+      appendAIMessage(question, true);
+      setTimeout(() => {
+        appendAIMessage(getAIResponse(question), false);
+      }, 220);
+    }
+
+    document.getElementById('ai-chat-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('ai-input');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      askQuickQuestion(text);
+    });
+
+    // =========================================================================
+    // 5. INITIALIZE ON WINDOW LOAD
+    // =========================================================================
+    window.onload = function () {
+      applyProfileConfig();
+      renderList();
+      init3DEnzymeSimulation();
+    };
+  </script>
+</body>
+</html>
